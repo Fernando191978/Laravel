@@ -48,7 +48,10 @@ Route::middleware('auth')->group(function () {
         ->name('actividades.create');
 
     Route::post('/proyecto/{id}/actividades', [ActividadController::class, 'store'])
+
         ->name('actividades.store');
+
+    Route::view('/documentacion', 'documentacion')->name('documentacion');    
 
     // Nueva ruta para ver TODAS las actividades
     Route::get('/actividades/listaCompletaActividades', [ActividadController::class, 'listaCompletaActividades'])

@@ -1,0 +1,89 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.pagina {
+    display: flex;
+    min-height: 100vh;
+}
+
+.contacto {
+    width: 42%;
+    padding: 10% 6%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #fff;
+}
+
+.contacto h2 {
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+.contacto p {
+    color: #777;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.contacto a {
+    color: #368daf;
+    text-decoration: none;
+}
+
+.contacto a:hover {
+    text-decoration: underline;
+}
+
+.aviso {
+    width: 58%;
+    min-height: 100vh;
+    padding: 12% 5%;
+    color: #fff;
+    background:
+        linear-gradient(rgba(19, 108, 145, .35), rgba(14, 72, 112, .55)),
+        url("../images/fachada.jpg") center / cover no-repeat,
+        #62b6d4;
+}
+
+.aviso h1 {
+    margin: 25px 0;
+    font-size: 76px;
+}
+
+.aviso p {
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+.aviso hr {
+    margin-top: 40px;
+    border: 1px solid #fff;
+}
+
+@media (max-width: 700px) {
+    .pagina {
+        flex-direction: column;
+    }
+
+    .contacto,
+    .aviso {
+        width: 100%;
+        min-height: 50vh;
+        padding: 40px 28px;
+    }
+
+    .aviso h1 {
+        font-size: 56px;
+    }
+
+    .aviso p {
+        font-size: 22px;
+    }
+}

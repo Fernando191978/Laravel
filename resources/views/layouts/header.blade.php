@@ -33,8 +33,8 @@
                                 <a class="nav-link" href="{{ url('/') }}">Inicio</a>
                             </li>
 
-                            <li class="nav-item">
-                                <a class="nav-link" href="{{ asset('en_construccion/index.html') }}">
+                            <li class="nav-item {{ request()->routeIs('documentacion') ? 'active' : '' }}">
+                                <a class="nav-link" href="{{ route('documentacion') }}">
                                     Documentación
                                 </a>
                             </li>

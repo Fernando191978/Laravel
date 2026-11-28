@@ -36,7 +36,7 @@
                         <h3>Programas</h3>
                         <p>8 programas</p>
                     </div>
-                    <a class="read_more" href="#">Ver más</a>
+                    <a class="read_more" href="{{ route('documentacion') }}">Ver más</a>
                 </div>
             </div>
 
@@ -66,7 +66,10 @@
                         <h3>Actividades</h3>
                         <p>673 actividades planificadas</p>
                     </div>
-                    <a class="read_more" href="{{ route('actividades.listaCompletaActividades') }}">
+                    <a
+                        class="read_more"
+                        href="{{ route('actividades.listaCompletaActividades') }}"
+                    >
                         Ver actividades
                     </a>
                 </div>
@@ -83,17 +86,18 @@
                         <h3>Participantes</h3>
                         <p>+600 Participantes</p>
                     </div>
-                    <a class="read_more" href="#">Ver más</a>
+                    <a class="read_more" href="{{ route('documentacion') }}">Ver más</a>
                 </div>
             </div>
 
         </div>
 
-        <div class="titlepage text_align_center">
-    <h2>
-        SOBRE EL <span class="blue_light">SIMEP</span>
-    </h2>
-</div>
+        <section class="sobre-simep">
+            <div class="titlepage text_align_center">
+                <h2>
+                    SOBRE EL <span class="blue_light">SIMEP</span>
+                </h2>
+            </div>
 
             <img
                 src="{{ asset('images/pep.webp') }}"
