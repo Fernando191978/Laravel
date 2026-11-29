@@ -24,8 +24,13 @@
                     </a>
 
                     <a class="btn btn-primary"
-                       href="{{ url('/avanceCarga.php') }}?id={{ $proyecto->id }}">
+                        href="{{ route('avances.create', ['id' => $proyecto->id]) }}">
                         Carga de Avances
+                    </a>
+
+                    <a class="btn btn-primary"
+                        href="{{ route('avances.multiple', ['id' => $proyecto->id]) }}">
+                        Carga de Avances Multiples
                     </a>
 
                     <a class="btn btn-primary"

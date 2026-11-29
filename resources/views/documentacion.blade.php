@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="{{ asset('css/documentacion.css') }}">
 </head>
 <body>
+    
     <main class="pagina">
         <section class="contacto">
             <h2>Área<br>de Procesamiento<br>de Datos</h2>
@@ -27,6 +28,9 @@
             <p>Estamos trabajando para mejorar el sistema.</p>
             <hr>
         </section>
+
+        
     </main>
+   
 </body>
 </html>

@@ -92,4 +92,48 @@ class AvanceController extends Controller
             ->route('avances.index', $idProyecto)
             ->with('success', 'Avance eliminado con éxito.');
     }
+        // Mostrar el formulario de carga múltiple
+    public function cargaMultiple($idProyecto)
+    {
+        $proyecto = Proyecto::findOrFail($idProyecto);
+        
+        // Traemos las actividades de este proyecto para el select múltiple
+        $actividades = Actividad::where('proyecto', $idProyecto)->get();
+
+        return view('avances.cargaMultiple', compact('proyecto', 'actividades'));
+    }
+
+    // Guardar la carga múltiple
+    public function guardarMultiple(Request $request, $idProyecto)
+    {
+        $request->validate([
+            'actividades' => 'required|array', // Validamos que sea un array de actividades
+            'estado' => 'required',
+            'fuenteV' => 'required|file|mimes:jpg,pdf,zip,rar|max:10240', // Máximo 10MB
+        ]);
+
+        // Lógica para guardar el archivo (Fuente de verificación)
+        $archivoPath = '';
+        if ($request->hasFile('fuenteV')) {
+            $archivo = $request->file('fuenteV');
+            // Lo guardamos en storage/app/public/fuentes
+            $archivoPath = $archivo->store('fuentes', 'public');
+        }
+
+        // Recorremos el array de actividades seleccionadas
+        foreach ($request->actividades as $idActividad) {
+            // Creamos un registro de avance para cada actividad
+            // Ajustá los campos según tu modelo Avance
+            Avance::create([
+                'actividad' => $idActividad,
+                'estado' => $request->estado,
+                'obs' => $request->obs ?? '',
+                'fuente_verificacion' => $archivoPath,
+                // 'idUser' => auth()->id() // Si guardás quién lo subió
+            ]);
+        }
+
+        return redirect()->route('simep.main') // O a donde quieras redirigir
+                         ->with('success', 'Se cargaron los avances de las actividades seleccionadas.');
+    }
 }

@@ -34,6 +34,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/proyecto/{id}/avances/cargar', [AvanceController::class, 'create'])
         ->name('avances.create');
+    
+    Route::get('/proyecto/{id}/avances/carga-multiple', [AvanceController::class, 'cargaMultiple'])
+    ->name('avances.multiple');
+
+    Route::post('/proyecto/{id}/avances/carga-multiple', [AvanceController::class, 'guardarMultiple'])
+        ->name('avances.guardarMultiple');
 
     Route::post('/proyecto/{id}/avances', [AvanceController::class, 'store'])
         ->name('avances.store');

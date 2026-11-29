@@ -4,35 +4,44 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Proyecto;
-use App\Models\Actividad;
 use App\Models\ObjetivoEspecifico;
+use App\Services\ActividadService;
 use Illuminate\Pagination\Paginator;
 
 class ActividadController extends Controller
 {
+    protected $actividadService;
+
+    // Laravel inyecta el servicio automáticamente
+    public function __construct(ActividadService $actividadService)
+    {
+        $this->actividadService = $actividadService;
+    }
+
     // Listar las actividades de un proyecto
     public function index($idProyecto)
     {
         $proyecto = Proyecto::findOrFail($idProyecto);
-        // Traemos las actividades ordenadas por objetivo
-        $actividades = Actividad::where('proyecto', $idProyecto)->get();
+        
+        // Usamos el servicio en lugar del Modelo directamente
+        $actividades = $this->actividadService->obtenerPorProyecto($idProyecto);
         $objetivos = ObjetivoEspecifico::where('proyecto', $idProyecto)->get();
 
         return view('actividades.listaActividades', compact('proyecto', 'actividades', 'objetivos'));
     }
 
-        // Listar TODAS las actividades de todos los proyectos
+    // Listar TODAS las actividades (con paginación)
     public function listaCompletaActividades()
     {
-        // Traemos todas las actividades con su proyecto y objetivo asociados
         Paginator::useBootstrapFive(); 
-        $actividades = Actividad::with(['datosObjetivoEspecifico'])->paginate(10);
+        
+        // Usamos el servicio
+        $actividades = $this->actividadService->obtenerTodasPaginadas(10);
 
-        // Retornamos una nueva vista (que crearemos a continuación)
         return view('actividades.listaCompletaActividades', compact('actividades'));
     }
 
-    // Mostrar el formulario de carga (equivale a cargaActividadSimple.php)
+    // Mostrar el formulario de carga
     public function create($idProyecto)
     {
         $proyecto = Proyecto::findOrFail($idProyecto);
@@ -41,17 +50,17 @@ class ActividadController extends Controller
         return view('actividades.createActividad', compact('proyecto', 'objetivos'));
     }
 
-    // Guardar la actividad en la base de datos
+    // Guardar la actividad
     public function store(Request $request, $idProyecto)
     {
         $request->validate([
             'nombre' => 'required',
             'objetivoEspecifico' => 'required',
             'tipo' => 'required',
-            // Puedes agregar más validaciones si son necesarias
         ]);
 
-        Actividad::create([
+        // Preparamos los datos
+        $datos = [
             'nombre' => $request->nombre,
             'descripcion' => $request->descripcion ?? '',
             'inicio' => $request->inicio ?? '',
@@ -67,7 +76,10 @@ class ActividadController extends Controller
             'fechaRealizacion' => $request->fechaRealizacion ?? '',
             'proyecto' => $idProyecto,
             'objetivoEspecifico' => $request->objetivoEspecifico,
-        ]);
+        ];
+
+        // Le pasamos la responsabilidad de guardar al servicio
+        $this->actividadService->crearActividad($datos);
 
         return redirect()->route('actividades.index', $idProyecto)
                          ->with('success', 'Actividad creada exitosamente.');
